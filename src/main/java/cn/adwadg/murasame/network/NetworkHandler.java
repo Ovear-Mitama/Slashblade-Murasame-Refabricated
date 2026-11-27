@@ -1,23 +1,24 @@
-// 新建文件 NetworkHandler.java
 package cn.adwadg.murasame.network;
 
-import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.network.NetworkRegistry;
-import net.minecraftforge.network.simple.SimpleChannel;
+import cn.adwadg.murasame.events.PlayerSoulHandler;
+import cn.adwadg.murasame.playerdata.PlayerSoulData;
+import cn.adwadg.murasame.playerdata.PlayerSoulDataManager;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.server.level.ServerPlayer;
 
 public class NetworkHandler {
-    public static final String PROTOCOL_VERSION = "1";
-    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation("murasame", "main"),
-            () -> PROTOCOL_VERSION,
-            PROTOCOL_VERSION::equals,
-            PROTOCOL_VERSION::equals
-    );
 
     public static void init() {
-        int id = 0;
-        CHANNEL.registerMessage(id++, ToggleKeyPacket.class,
-                ToggleKeyPacket::encode, ToggleKeyPacket::decode,
-                ToggleKeyPacket::handle);
+        PayloadTypeRegistry.playC2S().register(ToggleKeyPayload.TYPE, ToggleKeyPayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(StoneStatePacket.TYPE, StoneStatePacket.CODEC);
+
+        ServerPlayNetworking.registerGlobalReceiver(ToggleKeyPayload.TYPE, (payload, context) ->
+                context.server().execute(() -> {
+                    ServerPlayer player = context.player();
+                    PlayerSoulData playerData = PlayerSoulDataManager.getOrCreatePlayerData(player);
+                    playerData.setShowMurasameSoul(!playerData.shouldShowMurasameSoul());
+                    PlayerSoulHandler.updateSoulState(player);
+                }));
     }
 }

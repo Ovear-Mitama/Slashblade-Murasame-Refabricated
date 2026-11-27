@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "murasame",
+  "version": "${version}",
+  "name": "Murasame",
+  "description": "Ciallo~",
+  "authors": [
+    "adwadg"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/murasame/textures/logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "cn.adwadg.murasame.data.MurasameDataGen"
+    ],
+    "main": [
+      "cn.adwadg.murasame.Murasame"
+    ],
+    "client": [
+      "cn.adwadg.murasame.client.MurasameClient"
+    ],
+    "modmenu": [
+      "cn.adwadg.murasame.client.MurasameModMenuApi"
+    ]
+  },
+  "mixins": [
+    "murasame.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}",
+    "slashblade": "*",
+    "forgeconfigapiport": "*"
+  }
+}

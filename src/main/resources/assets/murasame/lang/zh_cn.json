@@ -8,6 +8,7 @@
   "message.murasame.need_level": "丛雨丸拒绝了你，你需要更多经验",
   "message.murasame.need_more_undead_kills": "丛雨丸拒绝了你，你需要证明你除秽的能力",
   "message.murasame.need_more_buffs": "丛雨丸拒绝了你，你需要更多力量",
+  "message.murasame.already_claimed": "你已经从这块嵌刀石拔出过丛雨丸。",
   "message.murasame.evolved": "§6§k111§a丛雨丸觉醒了刀魂§6§k111",
 
   "advancements.murasame.get_murasame.title": "§6传说之刃",
@@ -15,13 +16,31 @@
 
   "entity.murasame.soul": "丛雨",
 
-  "itemGroup.murasame_tab": "丛雨",
-
   "se.murasame.murasame_blessing": "§a丛雨祝福",
 
   "slash_art.murasame.spatial_slash": "§a§k11§d空间斩§a§k11",
 
   "key.murasame.toggle_soul": "隐藏/显示刀魂实体",
 
-  "category.murasame": "丛雨"
+  "category.murasame": "丛雨",
+
+  "murasame.configuration.title": "丛雨配置",
+  "murasame.configuration.section.murasame.common.toml": "丛雨配置",
+  "murasame.configuration.section.murasame.common.toml.title": "丛雨配置",
+  "murasame.configuration.general": "通用",
+  "murasame.configuration.general.tooltip": "丛雨通用设置",
+  "murasame.configuration.stoneUnbreakable": "嵌刀石不可破坏",
+  "murasame.configuration.stoneUnbreakable.tooltip": "是否阻止生存模式挖掘嵌刀石",
+  "murasame.configuration.killNeeded": "所需亡灵击杀数",
+  "murasame.configuration.killNeeded.tooltip": "拔刀所需的亡灵生物击杀数",
+  "murasame.configuration.levelNeeded": "所需经验等级",
+  "murasame.configuration.levelNeeded.tooltip": "拔刀所需的经验等级",
+  "murasame.configuration.effectsNeeded": "所需正面效果数",
+  "murasame.configuration.effectsNeeded.tooltip": "拔刀所需的正面效果数量",
+  "murasame.configuration.gainCleanLevel": "消耗经验",
+  "murasame.configuration.gainCleanLevel.tooltip": "拔刀时是否消耗对应经验等级",
+  "murasame.configuration.evKillNeeded": "进化所需击杀数",
+  "murasame.configuration.evKillNeeded.tooltip": "刀进化所需的击杀数",
+  "murasame.configuration.evPSNeeded": "进化所需耀魂数",
+  "murasame.configuration.evPSNeeded.tooltip": "刀进化所需的耀魂数量"
 }

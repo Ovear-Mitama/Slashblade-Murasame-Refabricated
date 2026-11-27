@@ -7,6 +7,7 @@
   "message.murasame.need_level": "You need at least level 50 to take this blade",
   "message.murasame.need_more_undead_kills": "You need at least 500 kills",
   "message.murasame.need_more_buffs": "You need at least 5 kinds of positive effects",
+  "message.murasame.already_claimed": "You have already taken Murasamemaru from this stone.",
   "message.murasame.evolved": "§6§k111§aMurasamemaru has awakened§6§k111",
 
   "advancements.murasame.get_murasame.title": "§6The Legendary Blade",
@@ -14,13 +15,31 @@
 
   "entity.murasame.soul": "Murasame",
 
-  "itemGroup.murasame_tab": "Murasame",
-
   "se.murasame.murasame_blessing": "Murasame's Blessing",
 
   "slash_art.murasame.spatial_slash": "§a§k11§dSpatial Slash§a§k11",
 
   "key.murasame.toggle_soul": "Toggle Blade Soul Entity",
 
-  "category.murasame": "Murasame"
+  "category.murasame": "Murasame",
+
+  "murasame.configuration.title": "Murasame Config",
+  "murasame.configuration.section.murasame.common.toml": "Murasame Config",
+  "murasame.configuration.section.murasame.common.toml.title": "Murasame Config",
+  "murasame.configuration.general": "General",
+  "murasame.configuration.general.tooltip": "Murasame general settings",
+  "murasame.configuration.stoneUnbreakable": "Unbreakable Stones",
+  "murasame.configuration.stoneUnbreakable.tooltip": "Whether embedded stones cannot be mined in survival mode",
+  "murasame.configuration.killNeeded": "Undead Kills Required",
+  "murasame.configuration.killNeeded.tooltip": "Undead kills required to obtain the blade",
+  "murasame.configuration.levelNeeded": "Experience Level Required",
+  "murasame.configuration.levelNeeded.tooltip": "Experience level required to obtain the blade",
+  "murasame.configuration.effectsNeeded": "Positive Effects Required",
+  "murasame.configuration.effectsNeeded.tooltip": "Number of positive effects required to obtain the blade",
+  "murasame.configuration.gainCleanLevel": "Consume Experience",
+  "murasame.configuration.gainCleanLevel.tooltip": "Whether to consume the corresponding experience levels",
+  "murasame.configuration.evKillNeeded": "Kills Required for Evolution",
+  "murasame.configuration.evKillNeeded.tooltip": "Kills required for the blade to evolve",
+  "murasame.configuration.evPSNeeded": "Proud Souls Required for Evolution",
+  "murasame.configuration.evPSNeeded.tooltip": "Proud souls required for the blade to evolve"
 }
