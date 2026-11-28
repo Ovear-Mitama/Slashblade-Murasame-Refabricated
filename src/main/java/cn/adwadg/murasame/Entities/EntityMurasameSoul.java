@@ -62,7 +62,7 @@ public class EntityMurasameSoul extends PathfinderMob {
 
     @Override
     protected Component getTypeName() {
-        return Component.translatable("entity.murasame.soul");
+        return Component.translatable("entity.murasame.murasame_soul");
     }
 
     @Override
