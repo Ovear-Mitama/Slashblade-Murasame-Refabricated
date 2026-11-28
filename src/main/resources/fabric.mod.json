@@ -7,7 +7,11 @@
   "authors": [
     "adwadg"
   ],
-  "contact": {},
+  "contact": {
+    "homepage": "https://github.com/Ovear-Mitama/Slashblade-Murasame-Refabricated",
+    "sources": "https://github.com/Ovear-Mitama/Slashblade-Murasame-Refabricated",
+    "issues": "https://github.com/Ovear-Mitama/Slashblade-Murasame-Refabricated/issues"
+  },
   "license": "MIT",
   "icon": "assets/murasame/textures/logo.png",
   "environment": "*",
