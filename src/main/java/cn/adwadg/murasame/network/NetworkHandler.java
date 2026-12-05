@@ -10,8 +10,8 @@ import net.minecraft.server.level.ServerPlayer;
 public class NetworkHandler {
 
     public static void init() {
-        PayloadTypeRegistry.playC2S().register(ToggleKeyPayload.TYPE, ToggleKeyPayload.CODEC);
-        PayloadTypeRegistry.playS2C().register(StoneStatePacket.TYPE, StoneStatePacket.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(ToggleKeyPayload.TYPE, ToggleKeyPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(StoneStatePacket.TYPE, StoneStatePacket.CODEC);
 
         ServerPlayNetworking.registerGlobalReceiver(ToggleKeyPayload.TYPE, (payload, context) ->
                 context.server().execute(() -> {

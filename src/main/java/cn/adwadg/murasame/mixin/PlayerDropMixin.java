@@ -17,7 +17,7 @@ public abstract class PlayerDropMixin {
     private void murasame$onDrop(ItemStack stack, boolean dropAround, boolean traceItem,
                                  CallbackInfoReturnable<ItemEntity> cir) {
         ServerPlayer self = (ServerPlayer) (Object) this;
-        if (!self.level().isClientSide && stack != null && !stack.isEmpty()) {
+        if (!self.level().isClientSide() && stack != null && !stack.isEmpty()) {
             SoundEventHandler.onBladeToss(self, stack);
         }
     }

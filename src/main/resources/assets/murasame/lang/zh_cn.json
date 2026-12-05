@@ -22,7 +22,7 @@
 
   "key.murasame.toggle_soul": "隐藏/显示刀魂实体",
 
-  "category.murasame": "丛雨",
+  "key.category.murasame.main": "丛雨",
 
   "murasame.configuration.title": "丛雨配置",
   "murasame.configuration.section.murasame.common.toml": "丛雨配置",

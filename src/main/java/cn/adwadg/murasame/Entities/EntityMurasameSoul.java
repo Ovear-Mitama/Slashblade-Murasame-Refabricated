@@ -2,14 +2,11 @@ package cn.adwadg.murasame.Entities;
 
 import cn.adwadg.murasame.Murasame;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -18,20 +15,16 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 import org.jetbrains.annotations.Nullable;
-import java.util.Optional;
 import java.util.UUID;
 
 public class EntityMurasameSoul extends PathfinderMob {
 
     private int aliveTicks = 0;
-
-    private static final EntityDataAccessor<Optional<UUID>> OWNER_UUID = SynchedEntityData.defineId(
-            EntityMurasameSoul.class,
-            EntityDataSerializers.OPTIONAL_UUID
-    );
 
     public static final EntityDataAccessor<Boolean> VISIBLE = SynchedEntityData.defineId(
             EntityMurasameSoul.class,
@@ -46,6 +39,8 @@ public class EntityMurasameSoul extends PathfinderMob {
                 .add(Attributes.ARMOR, 2.0D);
     }
 
+    @Nullable
+    private UUID ownerUUID;
     @Nullable
     private Player cachedOwner;
     public int hideCooldown = 0;
@@ -68,31 +63,33 @@ public class EntityMurasameSoul extends PathfinderMob {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        builder.define(OWNER_UUID, Optional.empty());
         builder.define(VISIBLE, true);
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        this.entityData.get(OWNER_UUID).ifPresent(uuid ->
-                tag.putUUID("OwnerUUID", uuid)
-        );
-        tag.putBoolean("Visible", this.entityData.get(VISIBLE));
-        tag.putInt("HideCooldown", this.hideCooldown);
+    public void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        if (this.ownerUUID != null) {
+            output.putString("OwnerUUID", this.ownerUUID.toString());
+        }
+        output.putBoolean("Visible", this.entityData.get(VISIBLE));
+        output.putInt("HideCooldown", this.hideCooldown);
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        if (tag.hasUUID("OwnerUUID")) {
-            this.entityData.set(OWNER_UUID, Optional.of(tag.getUUID("OwnerUUID")));
-        }
-        if (tag.contains("Visible")) {
-            this.entityData.set(VISIBLE, tag.getBoolean("Visible"));
-        }
-        if (tag.contains("HideCooldown")) {
-            this.hideCooldown = tag.getInt("HideCooldown");
+    public void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        this.ownerUUID = input.getString("OwnerUUID").map(EntityMurasameSoul::parseUuid).orElse(null);
+        this.entityData.set(VISIBLE, input.getBooleanOr("Visible", true));
+        this.hideCooldown = input.getIntOr("HideCooldown", 0);
+    }
+
+    @Nullable
+    private static UUID parseUuid(String value) {
+        try {
+            return UUID.fromString(value);
+        } catch (IllegalArgumentException e) {
+            return null;
         }
     }
 
@@ -116,11 +113,10 @@ public class EntityMurasameSoul extends PathfinderMob {
 
         aliveTicks++;
 
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             if (this.cachedOwner == null) {
-                UUID ownerId = this.entityData.get(OWNER_UUID).orElse(null);
-                if (ownerId != null && this.level() instanceof ServerLevel serverLevel) {
-                    Player player = serverLevel.getServer().getPlayerList().getPlayer(ownerId);
+                if (this.ownerUUID != null && this.level() instanceof ServerLevel serverLevel) {
+                    Player player = serverLevel.getServer().getPlayerList().getPlayer(this.ownerUUID);
                     if (player != null) {
                         this.cachedOwner = player;
                     }
@@ -167,7 +163,7 @@ public class EntityMurasameSoul extends PathfinderMob {
         if (cachedOwner != null) {
             this.lookAt(EntityAnchorArgument.Anchor.EYES, cachedOwner.getEyePosition());
         }
-        this.hasImpulse = true;
+        this.hurtMarked = true;
     }
 
     public Vec3 calculateLeftFrontPosition(Player player, float distance, float horizontalOffset) {
@@ -211,8 +207,7 @@ public class EntityMurasameSoul extends PathfinderMob {
 
     public void setOwner(Player player) {
         this.cachedOwner = player;
-        UUID uuid = player.getUUID();
-        this.entityData.set(OWNER_UUID, Optional.of(uuid));
+        this.ownerUUID = player.getUUID();
     }
 
     public void hideTemporarily(int ticks) {
@@ -226,9 +221,6 @@ public class EntityMurasameSoul extends PathfinderMob {
 
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
-        if (OWNER_UUID.equals(key)) {
-            this.cachedOwner = null;
-        }
         if (VISIBLE.equals(key)) {
             this.setInvisible(!this.entityData.get(VISIBLE));
         }
@@ -242,11 +234,6 @@ public class EntityMurasameSoul extends PathfinderMob {
 
     @Override
     public boolean isAttackable() {
-        return false;
-    }
-
-    @Override
-    public boolean hurt(DamageSource source, float amount) {
         return false;
     }
 }

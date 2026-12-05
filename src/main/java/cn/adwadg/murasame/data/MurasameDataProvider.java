@@ -2,7 +2,7 @@ package cn.adwadg.murasame.data;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
@@ -16,7 +16,7 @@ public class MurasameDataProvider implements DataProvider {
 
     private final PackOutput output;
 
-    public MurasameDataProvider(FabricDataOutput output) {
+    public MurasameDataProvider(FabricPackOutput output) {
         this.output = output;
     }
 

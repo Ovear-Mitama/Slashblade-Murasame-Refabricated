@@ -63,7 +63,7 @@ public class PlayerEventHandler {
 
             PlayerSoulData playerData = PlayerSoulDataManager.getOrCreatePlayerData(player);
             if (playerData.shouldShowMurasameSoul()) {
-                spawnSpawnEffect(player.serverLevel(), x, y, z);
+                spawnSpawnEffect(player.level(), x, y, z);
             }
 
             final SoundEvent[] SWITCH_SOUNDS = {

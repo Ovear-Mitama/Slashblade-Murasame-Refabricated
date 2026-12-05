@@ -6,6 +6,7 @@ import mods.flammpfeil.slashblade.event.SlashBladeEvent;
 import mods.flammpfeil.slashblade.registry.specialeffects.SpecialEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
@@ -27,7 +28,7 @@ public class MurasameBlessing extends SpecialEffect {
     }
 
     private static void onPlayerTick(SlashBladeEvent.UpdateEvent event) {
-        if (!(event.getEntity() instanceof Player player) || !event.isSelected()) {
+        if (!(event.getEntity() instanceof Player player) || event.getEquipmentSlot() != EquipmentSlot.MAINHAND) {
             return;
         }
         if (critCoolDown != 0) {
@@ -40,14 +41,14 @@ public class MurasameBlessing extends SpecialEffect {
         if (SpecialEffect.isEffective(ModSpecialEffects.MURASAME_BLESSING, level)) {
             effectBlade = event.getSlashBladeState().getTranslationKey();
             if (effectBlade.equals("item.murasame.murasamemaru_awakened")) {
-                if (!player.hasEffect(MobEffects.DAMAGE_RESISTANCE)) {
-                    player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2, false, false));
+                if (!player.hasEffect(MobEffects.RESISTANCE)) {
+                    player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 40, 2, false, false));
                 }
                 if (!player.hasEffect(MobEffects.REGENERATION)) {
                     player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 40, 1, false, false));
                 }
-                if (!player.hasEffect(MobEffects.DAMAGE_BOOST)) {
-                    player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 1, false, false));
+                if (!player.hasEffect(MobEffects.STRENGTH)) {
+                    player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 40, 1, false, false));
                 }
             }
         }
@@ -110,6 +111,6 @@ public class MurasameBlessing extends SpecialEffect {
                 target.getDeltaMovement().z + direction.z * strength
         );
 
-        target.hasImpulse = true;
+        target.hurtMarked = true;
     }
 }

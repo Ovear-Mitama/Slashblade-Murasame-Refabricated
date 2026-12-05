@@ -48,7 +48,7 @@ public class SoundEventHandler {
             return;
         }
         Level level = player.level();
-        long time = level.getDayTime() % 24000;
+        long time = level.getOverworldClockTime() % 24000;
         if (time >= 13000 && time < 23000 && isHoldingAwakenedMurasame(player)) {
             Murasame.playSound(player, ModSoundEvents.MURASAME_NIGHT);
         }
@@ -126,7 +126,7 @@ public class SoundEventHandler {
             ((EntityExtension) player).sb$getPersistentData().putInt("MurasameAfkTicks", 0);
             return;
         }
-        int afkTicks = ((EntityExtension) player).sb$getPersistentData().getInt("MurasameAfkTicks") + 1;
+        int afkTicks = ((EntityExtension) player).sb$getPersistentData().getIntOr("MurasameAfkTicks", 0) + 1;
         ((EntityExtension) player).sb$getPersistentData().putInt("MurasameAfkTicks", afkTicks);
         if (afkTicks >= 200 && afkCooldowns.getOrDefault(playerId, 0) <= 0) {
             SoundEvent sound = random.nextBoolean() ?

@@ -63,7 +63,7 @@ public class MurasameEvolutionTracker {
 
         Murasame.playSound(player, ModSoundEvents.MURASAME_GREETING);
 
-        player.displayClientMessage(Component.translatable("message.murasame.evolved"), true);
+        player.sendSystemMessage(Component.translatable("message.murasame.evolved"));
         player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 0.5F, 1.2F);
     }
@@ -82,6 +82,6 @@ public class MurasameEvolutionTracker {
 
     private static boolean isEvolved(ItemStack stack) {
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-        return data != null && data.copyTag().getBoolean(EVOLVED_TAG);
+        return data != null && data.copyTag().getBooleanOr(EVOLVED_TAG, false);
     }
 }

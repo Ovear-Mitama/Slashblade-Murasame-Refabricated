@@ -3,14 +3,14 @@ package cn.adwadg.murasame.advancement;
 import cn.adwadg.murasame.Murasame;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementProgress;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 
 public class ModAdvancements {
-    public static final ResourceLocation MURASAME_ADVANCEMENT_ID = Murasame.prefix("get_murasame");
+    public static final Identifier MURASAME_ADVANCEMENT_ID = Murasame.prefix("get_murasame");
 
     public static void grantFromStone(ServerPlayer player) {
-        AdvancementHolder advancement = player.server.getAdvancements()
+        AdvancementHolder advancement = player.level().getServer().getAdvancements()
                 .get(MURASAME_ADVANCEMENT_ID);
 
         if (advancement != null) {

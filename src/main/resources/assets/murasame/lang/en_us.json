@@ -21,7 +21,7 @@
 
   "key.murasame.toggle_soul": "Toggle Blade Soul Entity",
 
-  "category.murasame": "Murasame",
+  "key.category.murasame.main": "Murasame",
 
   "murasame.configuration.title": "Murasame Config",
   "murasame.configuration.section.murasame.common.toml": "Murasame Config",

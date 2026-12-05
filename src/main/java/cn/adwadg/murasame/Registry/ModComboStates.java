@@ -6,11 +6,11 @@ import mods.flammpfeil.slashblade.ability.StunManager;
 import mods.flammpfeil.slashblade.registry.ComboStateRegistry;
 import mods.flammpfeil.slashblade.registry.combo.ComboState;
 import net.minecraft.core.Registry;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class ModComboStates {
 
-    public static final ResourceLocation SPATIAL_SLASH_ID = Murasame.prefix("spatial_slash");
+    public static final Identifier SPATIAL_SLASH_ID = Murasame.prefix("spatial_slash");
 
     public static final ComboState SPATIAL_SLASH = Registry.register(ComboStateRegistry.COMBO_STATE, SPATIAL_SLASH_ID,
             ComboState.Builder.newInstance()

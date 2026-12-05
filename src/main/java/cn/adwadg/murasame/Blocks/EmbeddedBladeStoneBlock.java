@@ -86,24 +86,24 @@ public class EmbeddedBladeStoneBlock extends ProtectedStoneBlock implements Enti
         }
         if (stone.hasClaimed(player.getUUID())) {
             stone.syncTo(serverPlayer);
-            player.displayClientMessage(Component.translatable("message.murasame.already_claimed"), true);
+            player.sendSystemMessage(Component.translatable("message.murasame.already_claimed"));
             return InteractionResult.FAIL;
         }
 
         if (player.experienceLevel < ModConfig.GAINLEVELNEEDED.get()) {
-            player.displayClientMessage(Component.translatable("message.murasame.need_level"), true);
+            player.sendSystemMessage(Component.translatable("message.murasame.need_level"));
             level.playSound(null, pos, SoundEvents.VILLAGER_NO, SoundSource.BLOCKS, 0.8F, 1.0F);
             return InteractionResult.FAIL;
         }
 
         if (!hasKilledEnoughUndead(player)) {
-            player.displayClientMessage(Component.translatable("message.murasame.need_more_undead_kills"), true);
+            player.sendSystemMessage(Component.translatable("message.murasame.need_more_undead_kills"));
             level.playSound(null, pos, SoundEvents.VILLAGER_NO, SoundSource.BLOCKS, 0.8F, 1.0F);
             return InteractionResult.FAIL;
         }
 
         if (!hasEnoughPositiveBuffs(player)) {
-            player.displayClientMessage(Component.translatable("message.murasame.need_more_buffs"), true);
+            player.sendSystemMessage(Component.translatable("message.murasame.need_more_buffs"));
             level.playSound(null, pos, SoundEvents.VILLAGER_NO, SoundSource.BLOCKS, 0.8F, 1.0F);
             return InteractionResult.FAIL;
         }

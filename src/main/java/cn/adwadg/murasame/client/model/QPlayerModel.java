@@ -8,9 +8,9 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 
-public class QPlayerModel<T extends LivingEntity> extends HumanoidModel<T> {
+public class QPlayerModel<T extends HumanoidRenderState> extends HumanoidModel<T> {
     private static final float HEAD_SCALE = 1.5f;
     private static final float BODY_SCALE = 0.7f;
     private static final float LIMB_SCALE = 0.55f;
@@ -26,8 +26,8 @@ public class QPlayerModel<T extends LivingEntity> extends HumanoidModel<T> {
     }
 
     @Override
-    public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-        super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+    public void setupAnim(T state) {
+        super.setupAnim(state);
 
         this.head.y = HEAD_Y_OFFSET;
         this.rightArm.x = -ARM_X_OFFSET;
@@ -68,17 +68,17 @@ public class QPlayerModel<T extends LivingEntity> extends HumanoidModel<T> {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition parts = mesh.getRoot();
 
-        parts.addOrReplaceChild("head",
+        PartDefinition head = parts.addOrReplaceChild("head",
                 CubeListBuilder.create()
                         .texOffs(0, 0)
                         .addBox(-4.0F, -8.0F, -4.0F, 8, 8, 8),
                 PartPose.offset(0, HEAD_Y_OFFSET, 0));
 
-        parts.addOrReplaceChild("hat",
+        head.addOrReplaceChild("hat",
                 CubeListBuilder.create()
                         .texOffs(32, 0)
                         .addBox(-4.0F, -8.0F, -4.0F, 8, 8, 8, new CubeDeformation(0.5F)),
-                PartPose.offset(0, HEAD_Y_OFFSET, 0));
+                PartPose.ZERO);
 
         parts.addOrReplaceChild("body",
                 CubeListBuilder.create()

@@ -7,6 +7,6 @@ public class MurasameDataGen implements DataGeneratorEntrypoint {
 
     @Override
     public void onInitializeDataGenerator(FabricDataGenerator generator) {
-        generator.createPack().addProvider(MurasameDataProvider::new);
+        generator.createPack().addProvider((FabricDataGenerator.Pack.Factory<MurasameDataProvider>) MurasameDataProvider::new);
     }
 }

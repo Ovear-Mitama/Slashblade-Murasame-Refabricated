@@ -6,18 +6,17 @@ import cn.adwadg.murasame.util.MurasameBladeHelper;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.StringTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
+import org.jetbrains.annotations.Nullable;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -52,7 +51,7 @@ public class EmbeddedBladeStoneEntity extends BlockEntity {
             return;
         }
         if (stoneId == null || !worldPosition.equals(origin)
-                || !level.dimension().location().toString().equals(originDimension)) {
+                || !level.dimension().identifier().toString().equals(originDimension)) {
             resetForPlacement();
         }
     }
@@ -63,7 +62,7 @@ public class EmbeddedBladeStoneEntity extends BlockEntity {
         }
         stoneId = UUID.randomUUID();
         origin = worldPosition.immutable();
-        originDimension = level.dimension().location().toString();
+        originDimension = level.dimension().identifier().toString();
         claimants.clear();
         setChanged();
     }
@@ -88,7 +87,7 @@ public class EmbeddedBladeStoneEntity extends BlockEntity {
 
     public StoneStatePacket viewFor(ServerPlayer player) {
         ensureIdentity();
-        return new StoneStatePacket(level.dimension().location(), worldPosition, stoneId, hasClaimed(player.getUUID()));
+        return new StoneStatePacket(level.dimension().identifier(), worldPosition, stoneId, hasClaimed(player.getUUID()));
     }
 
     public void syncTo(ServerPlayer player) {
@@ -124,25 +123,24 @@ public class EmbeddedBladeStoneEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
         ensureIdentity();
         if (stoneId != null) {
-            tag.putUUID("StoneId", stoneId);
+            output.putString("StoneId", stoneId.toString());
         }
         if (origin != null) {
-            tag.putLong("OriginPos", origin.asLong());
+            output.putLong("OriginPos", origin.asLong());
         }
-        tag.putString("OriginDimension", originDimension);
-        ListTag players = new ListTag();
-        claimants.stream().sorted().forEach(id -> players.add(StringTag.valueOf(id.toString())));
-        tag.put("ClaimedPlayers", players);
+        output.putString("OriginDimension", originDimension);
+        output.putString("ClaimedPlayers", String.join(";",
+                claimants.stream().sorted().map(UUID::toString).toList()));
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        UUID incoming = tag.hasUUID("StoneId") ? tag.getUUID("StoneId") : null;
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        UUID incoming = input.getString("StoneId").map(EmbeddedBladeStoneEntity::parseUuid).orElse(null);
         if (incoming != null && !incoming.equals(stoneId)) {
             clientViewKnown = false;
             clientClaimed = false;
@@ -150,14 +148,26 @@ public class EmbeddedBladeStoneEntity extends BlockEntity {
         if (incoming != null) {
             stoneId = incoming;
         }
-        origin = tag.contains("OriginPos", Tag.TAG_LONG) ? BlockPos.of(tag.getLong("OriginPos")) : null;
-        originDimension = tag.getString("OriginDimension");
+        origin = input.getLong("OriginPos").map(BlockPos::of).orElse(null);
+        originDimension = input.getStringOr("OriginDimension", "");
         claimants.clear();
-        for (Tag value : tag.getList("ClaimedPlayers", Tag.TAG_STRING)) {
-            try {
-                claimants.add(UUID.fromString(value.getAsString()));
-            } catch (IllegalArgumentException ignored) {
+        String claimed = input.getStringOr("ClaimedPlayers", "");
+        if (!claimed.isEmpty()) {
+            for (String value : claimed.split(";")) {
+                UUID id = parseUuid(value);
+                if (id != null) {
+                    claimants.add(id);
+                }
             }
+        }
+    }
+
+    @Nullable
+    private static UUID parseUuid(String value) {
+        try {
+            return UUID.fromString(value);
+        } catch (IllegalArgumentException e) {
+            return null;
         }
     }
 
@@ -166,7 +176,7 @@ public class EmbeddedBladeStoneEntity extends BlockEntity {
         ensureIdentity();
         CompoundTag tag = new CompoundTag();
         if (stoneId != null) {
-            tag.putUUID("StoneId", stoneId);
+            tag.putString("StoneId", stoneId.toString());
         }
         return tag;
     }
@@ -174,10 +184,5 @@ public class EmbeddedBladeStoneEntity extends BlockEntity {
     @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
-    }
-
-    @Override
-    public void saveToItem(ItemStack stack, HolderLookup.Provider registries) {
-        stack.remove(DataComponents.BLOCK_ENTITY_DATA);
     }
 }

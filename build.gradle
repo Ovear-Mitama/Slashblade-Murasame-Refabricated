@@ -1,5 +1,5 @@
 plugins {
-    id 'fabric-loom' version '1.11.8'
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
     id 'maven-publish'
 }
 
@@ -17,9 +17,6 @@ fabricApi {
 }
 
 loom {
-    mixin {
-        defaultRefmapName = "murasame.refmap.json"
-    }
     runs {
         datagen {
             property "fabric-api.datagen.modid", "murasame"
@@ -65,32 +62,19 @@ repositories {
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    mappings loom.officialMojangMappings()
 
-    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-    modImplementation("maven.modrinth:slashblade-refabricated:${project.slashblade_version}") {
+    implementation("maven.modrinth:slashblade-refabricated:${project.slashblade_version}") {
         transitive = false
     }
 
-    modApi "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${project.forgeconfigapiport_version}"
-
-    // SlashBlade 的运行时前置（仅开发环境需要显式提供，正式打包时已在 SlashBlade 内部嵌套）
-    modImplementation "io.github.fabricators_of_create.Porting-Lib:core:${project.portinglib_version}"
-    modImplementation "io.github.fabricators_of_create.Porting-Lib:gametest:${project.portinglib_version}"
-    modImplementation "io.github.fabricators_of_create.Porting-Lib:obj_loader:${project.portinglib_version}"
-    modImplementation "io.github.fabricators_of_create.Porting-Lib:model_loader:${project.portinglib_version}"
-    modImplementation "io.github.fabricators_of_create.Porting-Lib:render_types:${project.portinglib_version}"
-    modImplementation "io.github.fabricators_of_create.Porting-Lib:entity:${project.portinglib_version}"
-    modImplementation "io.github.fabricators_of_create.Porting-Lib:mixin_extensions:${project.portinglib_version}"
-
-    modImplementation "org.ladysnake.cardinal-components-api:cardinal-components-base:${project.cca_version}"
-    modImplementation "org.ladysnake.cardinal-components-api:cardinal-components-entity:${project.cca_version}"
+    api "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${project.forgeconfigapiport_version}"
 
     // Mod Menu：仅开发环境运行，用于查看模组列表与 Forge Config API Port 的配置界面
-    modCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
-    modRuntimeOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+    compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+    runtimeOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
 }
 
 processResources {
@@ -106,7 +90,7 @@ processResources {
     }
 }
 
-def targetJavaVersion = 21
+def targetJavaVersion = 25
 tasks.withType(JavaCompile).configureEach {
     it.options.encoding = "UTF-8"
     if (targetJavaVersion >= 10 || JavaVersion.current().isJava10Compatible()) {
@@ -115,10 +99,7 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 java {
-    def javaVersion = JavaVersion.toVersion(targetJavaVersion)
-    if (JavaVersion.current() < javaVersion) {
-        toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
-    }
+    toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
     withSourcesJar()
 }
 
